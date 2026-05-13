@@ -1,0 +1,22 @@
+CREATE DATABASE db_calon;
+USE db_calon;
+
+-- Tabel 1 (Induk)
+CREATE TABLE kandidat (
+    id_calon INT PRIMARY KEY AUTO_INCREMENT,
+    nomor_urut INT UNIQUE,
+    nama VARCHAR(100),
+    visi_misi TEXT
+) ENGINE=InnoDB;
+
+-- Tabel 2 (Anak - Relasional)
+CREATE TABLE partai_pendukung (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nama_partai VARCHAR(50),
+    id_calon INT,
+    FOREIGN KEY (id_calon) REFERENCES kandidat(id_calon) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Isi 5 Data Contoh
+INSERT INTO kandidat (nomor_urut, nama, visi_misi) VALUES (1, 'H. Ahmad', 'Desa Digital'), (2, 'Hj. Siti', 'Desa Sehat'), (3, 'Bambang', 'Ekonomi Rakyat'), (4, 'Ridwan', 'Infrastruktur'), (5, 'Mulyadi', 'Pendidikan');
+INSERT INTO partai_pendukung (nama_partai, id_calon) VALUES ('Partai Garuda', 1), ('Partai Banteng', 2), ('Partai Beringin', 3), ('Partai Bintang', 4), ('Partai Matahari', 5);

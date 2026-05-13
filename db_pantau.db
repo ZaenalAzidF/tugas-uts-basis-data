@@ -1,0 +1,23 @@
+CREATE DATABASE db_pantau;
+USE db_pantau;
+
+-- Tabel 1
+CREATE TABLE rekap_suara (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    id_tps INT,    -- ID Relasi Logika ke Server A
+    id_calon INT,  -- ID Relasi Logika ke Server B
+    jumlah_suara INT
+) ENGINE=InnoDB;
+
+-- Tabel 2 (Log Relasional)
+CREATE TABLE log_aktivitas (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    waktu TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    deskripsi TEXT,
+    id_rekap INT,
+    FOREIGN KEY (id_rekap) REFERENCES rekap_suara(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- Isi 5 Data Contoh
+INSERT INTO rekap_suara (id_tps, id_calon, jumlah_suara) VALUES (1, 1, 150), (1, 2, 120), (2, 1, 200), (2, 3, 180), (3, 2, 90);
+INSERT INTO log_aktivitas (deskripsi, id_rekap) VALUES ('Input data TPS 01', 1), ('Input data TPS 01', 2), ('Input data TPS 02', 3), ('Verifikasi data', 4), ('Selesai penghitungan', 5);

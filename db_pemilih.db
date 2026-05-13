@@ -1,0 +1,29 @@
+CREATE DATABASE db_pemilih;
+USE db_pemilih;
+
+-- Tabel 1 (Induk)
+CREATE TABLE tps (
+    id_tps INT PRIMARY KEY AUTO_INCREMENT,
+    lokasi VARCHAR(100),
+    ketua_tps VARCHAR(100)
+) ENGINE=InnoDB;
+
+-- Tabel 2 (Anak - Relasional)
+CREATE TABLE pemilih (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nik VARCHAR(16) UNIQUE,
+    nama VARCHAR(100),
+    alamat TEXT,
+    id_tps INT,
+    status ENUM('Sudah', 'Belum') DEFAULT 'Belum',
+    FOREIGN KEY (id_tps) REFERENCES tps(id_tps) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Isi 5 Data Contoh
+INSERT INTO tps (lokasi, ketua_tps) VALUES ('Balai Desa', 'Pak RT 01'), ('SDN 01', 'Bu RW 02'), ('Gedung Pemuda', 'Andi'), ('Masjid Al-Ikhlas', 'Budi'), ('Rumah Warga', 'Siti');
+INSERT INTO pemilih (nik, nama, alamat, id_tps) VALUES ('3201', 'Agus', 'Jl. Merdeka', 1), ('3202', 'Iwan', 'Jl. Sudirman', 1), ('3203', 'Sari', 'Jl. Mawar', 2), ('3204', 'Dedi', 'Jl. Melati', 3), ('3205', 'Lina', 'Jl. Anggrek', 4);
+
+
+
+
+
